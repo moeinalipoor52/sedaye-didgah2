@@ -37,7 +37,7 @@ form.addEventListener("submit", () => {
 });
 
 const NEWS_API =
-  "آدرس_وب_اپ_جدید_خودت";
+  "https://script.google.com/macros/s/AKfycbyp7APF53oVHjJ2wMMr1MXbsuHC574OksTR_yObktiA8w5QEBG2pm1f9bLhGGhlnmL5dA/exec";
 
 function loadNews() {
   const container = document.getElementById("news-container");
