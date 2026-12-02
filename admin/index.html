@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدیریت صدای دیدگاه</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #071426;
+      color: white;
+      font-family: Tahoma, sans-serif;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      color: #e4bd62;
+      padding: 25px;
+    }
+
+    .card {
+      background: #10233b;
+      border: 1px solid #c9a34a;
+      border-radius: 14px;
+      padding: 25px;
+      margin: 20px auto;
+      max-width: 700px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 13px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #c9a34a;
+      background: #071426;
+      color: white;
+      font-family: Tahoma;
+    }
+
+    button {
+      background: #d6ad50;
+      color: #071426;
+      border: 0;
+      padding: 12px 18px;
+      border-radius: 8px;
+      margin: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #f0cc75;
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .panel {
+      margin-top: 20px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    #message {
+      color: #f0cc75;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>مدیریت صدای دیدگاه</h1>
+  <p>پنل اختصاصی رئیس سایت</p>
+</header>
+
+<main>
+
+  <section id="login" class="card">
+    <h2>ورود مدیر</h2>
+    <input
+      id="code"
+      type="password"
+      placeholder="رمز عبور رئیس سایت"
+    >
+    <button onclick="login()">ورود به پنل</button>
+    <p id="message"></p>
+  </section>
+
+  <section id="dashboard" hidden>
+
+    <div class="card">
+      <h2>خوش آمدید، رئیس سایت!</h2>
+      <p>به پنل مدیریت صدای دیدگاه خوش آمدید.</p>
+
+      <div class="menu">
+        <button onclick="showSection('home')">صفحه اصلی</button>
+        <button onclick="showSection('news')">اخبار</button>
+        <button onclick="showSection('photos')">تصاویر</button>
+        <button onclick="showSection('comments')">دیدگاه‌ها</button>
+      </div>
+    </div>
+
+    <section id="home" class="card panel">
+      <h3>تنظیمات صفحه اصلی</h3>
+
+      <input id="siteTitle" placeholder="عنوان جدید سایت">
+      <textarea id="siteText" rows="5"
+        placeholder="متن جدید صفحه اصلی"></textarea>
+
+      <button onclick="saveHome()">ذخیره تنظیمات</button>
+      <p id="homeStatus"></p>
+    </section>
+
+    <section id="news" class="card panel" hidden>
+      <h3>مدیریت اخبار</h3>
+
+      <input id="newsTitle" placeholder="عنوان خبر">
+      <textarea id="newsText" rows="5"
+        placeholder="متن خبر"></textarea>
+
+      <button onclick="addNews()">افزودن خبر</button>
+      <div id="newsList"></div>
+    </section>
+
+    <section id="photos" class="card panel" hidden>
+      <h3>مدیریت تصاویر</h3>
+
+      <input id="photoUrl" placeholder="آدرس اینترنتی تصویر">
+
+      <button onclick="savePhoto()">ذخیره تصویر</button>
+      <p id="photoStatus"></p>
+    </section>
+
+    <section id="comments" class="card panel" hidden>
+      <h3>مدیریت دیدگاه‌ها</h3>
+      <p>اتصال به سامانه ثبت و تأیید دیدگاه‌ها در مرحله بعد انجام می‌شود.</p>
+    </section>
+
+    <div class="card">
+      <button onclick="logout()">خروج از پنل</button>
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+  function login() {
+    const password = document.getElementById("code").value;
+
+    if (password === "iranmoein") {
+      document.getElementById("login").hidden = true;
+      document.getElementById("dashboard").hidden = false;
+      showSection("home");
+    } else {
+      document.getElementById("message").textContent =
+        "رمز عبور اشتباه است!";
+    }
+  }
+
+  function logout() {
+    document.getElementById("dashboard").hidden = true;
+    document.getElementById("login").hidden = false;
+    document.getElementById("code").value = "";
+  }
+
+  function showSection(id) {
+    document.querySelectorAll(".panel").forEach(section => {
+      section.hidden = true;
+    });
+
+    document.getElementById(id).hidden = false;
+  }
+
+  function saveHome() {
+    document.getElementById("homeStatus").textContent =
+      "ذخیره واقعی تنظیمات در مرحله اتصال به سرور فعال می‌شود.";
+  }
+
+  function addNews() {
+    const title = document.getElementById("newsTitle").value.trim();
+    const content = document.getElementById("newsText").value.trim();
+
+    if (!title || !content) {
+      alert("عنوان و متن خبر را وارد کن.");
+      return;
+    }
+
+    const item = document.createElement("div");
+    item.style.padding = "15px";
+    item.style.borderBottom = "1px solid #c9a34a";
+
+    const heading = document.createElement("h4");
+    heading.textContent = title;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = content;
+
+    item.append(heading, paragraph);
+    document.getElementById("newsList").appendChild(item);
+
+    document.getElementById("newsTitle").value = "";
+    document.getElementById("newsText").value = "";
+  }
+
+  function savePhoto() {
+    const url = document.getElementById("photoUrl").value.trim();
+
+    if (!url.startsWith("https://")) {
+      document.getElementById("photoStatus").textContent =
+        "لطفاً یک آدرس تصویر معتبر با https وارد کن.";
+      return;
+    }
+
+    document.getElementById("photoStatus").textContent =
+      "آدرس تصویر دریافت شد؛ ذخیره دائمی در مرحله بعد فعال می‌شود.";
+  }
+</script>
+
+</body>
+</html>
