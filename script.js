@@ -35,3 +35,40 @@ form.addEventListener("submit", () => {
     form.reset();
   }, 1400);
 });
+
+const NEWS_API =
+  "آدرس_وب_اپ_جدید_خودت";
+
+function loadNews() {
+  const container = document.getElementById("news-container");
+
+  fetch(NEWS_API)
+    .then(response => response.json())
+    .then(news => {
+      container.innerHTML = "";
+
+      if (!news.length) {
+        container.textContent = "هنوز خبری منتشر نشده است.";
+        return;
+      }
+
+      news.forEach(item => {
+        const article = document.createElement("article");
+
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+
+        const content = document.createElement("p");
+        content.textContent = item.content;
+
+        article.appendChild(title);
+        article.appendChild(content);
+        container.appendChild(article);
+      });
+    })
+    .catch(() => {
+      container.textContent = "دریافت اخبار با خطا مواجه شد.";
+    });
+}
+
+loadNews();
