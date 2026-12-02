@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <title>صدای دیدگاه</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">✦</span> صدای دیدگاه</a>
+    <nav>
+      <a href="#home">خانه</a>
+      <a href="#news">اخبار</a>
+      <a href="#opinions">ثبت دیدگاه</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-label="معرفی">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <p class="eyebrow">نگاهی به تاریخ معاصر ایران</p>
+        <h1 id="slide-title">آیت‌الله روح‌الله خمینی</h1>
+        <p id="slide-subtitle">مروری بر چهره‌ها و رویدادهای اثرگذار تاریخ معاصر</p>
+        <div class="slide-controls" aria-label="کنترل اسلایدها">
+          <button type="button" id="prev-slide" aria-label="اسلاید قبلی">→</button>
+          <div class="dots" id="slide-dots"></div>
+          <button type="button" id="next-slide" aria-label="اسلاید بعدی">←</button>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="ornament ornament-one"></div>
+        <div class="ornament ornament-two"></div>
+        <div class="glass-card">
+          <span class="card-kicker">صدای دیدگاه</span>
+          <strong>گفت‌وگو، آگاهی، احترام</strong>
+          <p>دیدگاه خود را محترمانه ثبت کنید و به گفت‌وگو کمک کنید.</p>
+        </div>
+      </div>
+      <div class="hero-bottom">تاریخ معاصر ایران <span>•</span> دیدگاه‌های شما</div>
+    </section>
+
+    <section class="news-section section-wrap" id="news">
+      <div class="section-heading">
+        <span class="section-tag">بخش اطلاع‌رسانی</span>
+        <h2>اخبار</h2>
+      </div>
+      <div class="news-card">
+        <div class="news-icon">✧</div>
+        <div>
+          <h3>اخبار ـ به‌زودی</h3>
+          <p>این بخش به‌زودی با مطالب و اطلاعیه‌ها به‌روزرسانی می‌شود.</p>
+        </div>
+        <span class="coming-soon">به‌زودی</span>
+      </div>
+    </section>
+
+    <section class="opinion-section section-wrap" id="opinions">
+      <div class="section-heading">
+        <span class="section-tag">مشارکت شما</span>
+        <h2>نظر و دیدگاه</h2>
+        <p>پیام خود را بنویسید. لطفاً از بیان اطلاعات شخصی و محرمانه خودداری کنید.</p>
+      </div>
+      <form class="opinion-form" id="opinion-form"
+            action="https://script.google.com/macros/s/AKfycbxmN0uLDqDNuO3Er47meHSh-Vqr8K9avyo4mBvWayzkrwobMUWBMafu-C9ZZi8X4WX87g/exec"
+            method="post" target="submit-frame">
+        <label for="visitor-name">نام نمایشی <span>(اختیاری)</span></label>
+        <input id="visitor-name" name="name" type="text" maxlength="40" placeholder="مثلاً: بازدیدکننده">
+        <label for="visitor-message">دیدگاه شما</label>
+        <textarea id="visitor-message" name="message" rows="5" maxlength="1500" required placeholder="دیدگاه خود را اینجا بنویسید..."></textarea>
+        <button class="submit-button" type="submit">ارسال دیدگاه <span>←</span></button>
+        <p class="form-status" id="form-status" role="status">پیام‌ها برای بررسی در برگه مدیریتی ثبت می‌شوند.</p>
+      </form>
+      <iframe name="submit-frame" id="submit-frame" title="نتیجه ارسال" hidden></iframe>
+    </section>
+  </main>
+
+  <footer>
+    <span>صدای دیدگاه</span>
+    <span>گفت‌وگوی محترمانه، دیدگاه‌های متفاوت</span>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
