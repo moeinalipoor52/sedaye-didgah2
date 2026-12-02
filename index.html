@@ -63,16 +63,29 @@
         <h2>نظر و دیدگاه</h2>
         <p>پیام خود را بنویسید. لطفاً از بیان اطلاعات شخصی و محرمانه خودداری کنید.</p>
       </div>
-      <form class="opinion-form" id="opinion-form"
-            action="https://script.google.com/macros/s/AKfycbxmN0uLDqDNuO3Er47meHSh-Vqr8K9avyo4mBvWayzkrwobMUWBMafu-C9ZZi8X4WX87g/exec"
-            method="post" target="submit-frame">
-        <label for="visitor-name">نام نمایشی <span>(اختیاری)</span></label>
-        <input id="visitor-name" name="name" type="text" maxlength="40" placeholder="مثلاً: بازدیدکننده">
-        <label for="visitor-message">دیدگاه شما</label>
-        <textarea id="visitor-message" name="message" rows="5" maxlength="1500" required placeholder="دیدگاه خود را اینجا بنویسید..."></textarea>
-        <button class="submit-button" type="submit">ارسال دیدگاه <span>←</span></button>
-        <p class="form-status" id="form-status" role="status">پیام‌ها برای بررسی در برگه مدیریتی ثبت می‌شوند.</p>
-      </form>
+    
+<form class="opinion-form" id="opinion-form"
+      action="https://script.google.com/macros/s/AKfycbyfPZuteKG2fHZp8b2KLe45tLWNUXlrh8i9nYw7T9qlyaa3cCaf7tzmeeEw6i8iYNTASA/exec"
+      method="post" target="submit-frame">
+
+  <label for="visitor-name">نام نمایشی <span>(اختیاری)</span></label>
+  <input id="visitor-name" name="name" type="text"
+         maxlength="40" placeholder="مثلاً: بازدیدکننده">
+
+  <label for="visitor-message">دیدگاه شما</label>
+  <textarea id="visitor-message" name="message" rows="5"
+            maxlength="1500" required
+            placeholder="دیدگاه خود را اینجا بنویسید..."></textarea>
+
+  <button class="submit-button" type="submit">
+    ارسال دیدگاه <span>←</span>
+  </button>
+
+  <p class="form-status" id="form-status" role="status">
+    پیام‌ها برای بررسی در برگه مدیریتی ثبت می‌شوند.
+  </p>
+</form>
+
       <iframe name="submit-frame" id="submit-frame" title="نتیجه ارسال" hidden></iframe>
     </section>
   </main>
